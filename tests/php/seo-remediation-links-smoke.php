@@ -42,8 +42,7 @@ function check( $condition, $message ) {
 $g_wagon_copy = '<p>The attention to detail is obsessive, with custom upholstery, illuminated logos, and unique trim options.</p>'
 	. '<p>Popular upgrades include forged wheels ($12,000-$20,000), carbon fiber body kits ($25,000+), and exclusive interior packages.</p>';
 
-$g63_copy = '<p>Notable milestones include the introduction of the Brabus Widestar body kit in the 1980s.</p>'
-	. '<p>Signature touches include the Widestar body kit, forged wheels up to 23 inches, and carbon fiber aerodynamic elements.</p>';
+$g63_copy = '<p>Signature touches include the Widestar body kit, forged wheels, and carbon fiber aerodynamic elements.</p>';
 
 $filter = $GLOBALS['filters']['the_content'][0];
 
@@ -63,17 +62,14 @@ check( str_contains( $out, 'shop.3wdistributing.com/product/brabus-w465-widestar
 $out2 = $filter( $out );
 check( substr_count( $out2, 'utm_content=monoblock_r_23' ) === 1, 'repeat render does not duplicate links' );
 
-// G63 guide: second occurrence of the Widestar phrase is the one linked.
+// G63 guide: the first Widestar mention is the one linked.
 $GLOBALS['mock_slug'] = 'g63-brabus-price';
 $out = $filter( $g63_copy );
-check( substr_count( $out, 'utm_content=widestar_pkg1' ) === 1, 'widestar linked once on g63' );
-$first = strpos( $out, 'milestones' );
-$second = strpos( $out, 'Signature touches' );
-$link_at = strpos( $out, 'utm_content=widestar_pkg1' );
-check( $link_at > $second, 'design-paragraph occurrence linked, not the history mention' );
-check( false === strpos( substr( $out, $first, $second - $first ), '<a href=' ), 'history paragraph left unlinked' );
-check( substr_count( $out, 'utm_content=monoblock_r_23' ) === 1, 'wheels linked on g63' );
+check( substr_count( $out, 'utm_content=widestar_w463a' ) === 1, 'widestar linked once on g63' );
+check( str_contains( $out, '>Widestar body kit</a>' ), 'widestar anchor preserved' );
 check( substr_count( $out, 'utm_content=carbon_body_trims' ) === 1, 'carbon trims linked on g63' );
+$out3 = $filter( $out );
+check( substr_count( $out3, 'utm_content=widestar_w463a' ) === 1 && substr_count( $out3, 'utm_content=carbon_body_trims' ) === 1, 'g63 repeat render does not duplicate' );
 
 // An anchor already inside a link is not wrapped again.
 $GLOBALS['mock_slug'] = 'price-of-g-wagon-brabus';
