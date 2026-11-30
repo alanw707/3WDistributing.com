@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Purge stale full-page cache once when this remediation version ships.
  */
 add_action( 'init', function () {
-	$cache_version = '2026-11-22-3';
+	$cache_version = '2026-11-30-1';
 	if ( get_option( 'threew_seo_remediation_cache_version' ) === $cache_version ) {
 		return;
 	}
@@ -38,11 +38,11 @@ function threew_2025_get_price_guide_seo() {
 	return [
 		'price-of-g-wagon-brabus' => [
 			'title'       => 'BRABUS G-Wagon Price: G63, 700, 800 & 900 Costs',
-			'description' => 'BRABUS G-Wagon prices: the 700 starts around $375,000, the 800 from $425,000, the 900 Rocket from $500,000+. Most North American buyers pay $400,000-$550,000.',
+			'description' => 'A W463-A BRABUS WIDESTAR parts kit is $36,794.25. Complete BRABUS G-Wagons are listed from about €559,000 gross. Compare both routes before you buy.',
 		],
 		'g63-brabus-price' => [
 			'title'       => 'Mercedes-AMG G63 BRABUS Price & Upgrade Costs',
-			'description' => 'A G63 starts around $180,000-$200,000. A BRABUS 700 conversion adds $100,000-$150,000, and the 800 adds $180,000-$250,000. See what a full build costs.',
+			'description' => 'A new G 63 starts at $198,750. A BRABUS 800 complete vehicle lists from about €559,000 gross. Compare a parts conversion with buying the finished truck.',
 		],
 	];
 }
@@ -77,14 +77,8 @@ function threew_2025_get_price_guide_product_links() {
 		'g63-brabus-price'        => [
 			[
 				'anchor'      => 'Widestar body kit',
-				'path'        => '/product/brabus-w465-widestar-kit-carbon-fiber-package-1/',
-				'utm_content' => 'widestar_pkg1',
-				'occurrence'  => 2,
-			],
-			[
-				'anchor'      => 'forged wheels up to 23 inches',
-				'path'        => '/product/brabus-monoblock-r-platinum-edition-5-double-spoke-rims-forged-anthracite-titan-polished-for-the-mercedes-benz-g-class-w463/',
-				'utm_content' => 'monoblock_r_23',
+				'path'        => '/product/brabus-widestar-for-w463-a/',
+				'utm_content' => 'widestar_w463a',
 			],
 			[
 				'anchor'      => 'carbon fiber aerodynamic elements',
